@@ -1,0 +1,304 @@
+{
+ "objects": [
+  {
+   "name": "pillar_1",
+   "position": [
+    -1.1,
+    -1.1,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_2",
+   "position": [
+    -1.1,
+    0.0,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_3",
+   "position": [
+    -1.1,
+    1.1,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_4",
+   "position": [
+    0.0,
+    -1.1,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_5",
+   "position": [
+    0.0,
+    0.0,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_6",
+   "position": [
+    0.0,
+    1.1,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_7",
+   "position": [
+    1.1,
+    -1.1,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_8",
+   "position": [
+    1.1,
+    0.0,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "pillar_9",
+   "position": [
+    1.1,
+    1.1,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "hexagon_1",
+   "position": [
+    3.5,
+    0.0,
+    0.766
+   ],
+   "size": [
+    2.3464,
+    2.032,
+    1.532
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "hexagon_2",
+   "position": [
+    1.8,
+    2.7,
+    0.6985
+   ],
+   "size": [
+    1.6131,
+    1.397,
+    1.397
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "hexagon_3",
+   "position": [
+    1.8,
+    -2.7,
+    0.6985
+   ],
+   "size": [
+    1.6131,
+    1.397,
+    1.397
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "hexagon_4",
+   "position": [
+    -1.8,
+    2.7,
+    0.6985
+   ],
+   "size": [
+    1.6131,
+    1.397,
+    1.397
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "hexagon_5",
+   "position": [
+    -1.8,
+    -2.7,
+    0.6985
+   ],
+   "size": [
+    1.6131,
+    1.397,
+    1.397
+   ],
+   "yaw": 0.0,
+   "movable": false
+  },
+  {
+   "name": "wall_1",
+   "position": [
+    2.3372,
+    -1.3494,
+    0.485
+   ],
+   "size": [
+    0.3175,
+    3.2996,
+    0.97
+   ],
+   "yaw": -0.5236,
+   "movable": false
+  },
+  {
+   "name": "wall_2",
+   "position": [
+    2.3372,
+    1.3494,
+    0.485
+   ],
+   "size": [
+    0.3175,
+    3.2996,
+    0.97
+   ],
+   "yaw": 0.5236,
+   "movable": false
+  },
+  {
+   "name": "wall_3",
+   "position": [
+    0.0,
+    2.6987,
+    0.485
+   ],
+   "size": [
+    0.3175,
+    3.2996,
+    0.97
+   ],
+   "yaw": 1.57079,
+   "movable": false
+  },
+  {
+   "name": "wall_4",
+   "position": [
+    -2.3372,
+    1.3494,
+    0.485
+   ],
+   "size": [
+    0.3175,
+    3.2996,
+    0.97
+   ],
+   "yaw": 2.61799,
+   "movable": false
+  },
+  {
+   "name": "wall_5",
+   "position": [
+    -2.3372,
+    -1.3494,
+    0.485
+   ],
+   "size": [
+    0.3175,
+    3.2996,
+    0.97
+   ],
+   "yaw": 3.66519,
+   "movable": false
+  },
+  {
+   "name": "wall_6",
+   "position": [
+    -0.0,
+    -2.6987,
+    0.485
+   ],
+   "size": [
+    0.3175,
+    3.2996,
+    0.97
+   ],
+   "yaw": 4.71239,
+   "movable": false
+  }
+ ]
+}
