@@ -111,7 +111,7 @@ class GoalRelay(Node):
         # 3. costmaps of the place before are wrong too
         self.call(self.clear_global, ClearEntireCostmap.Request())
         self.call(self.clear_local, ClearEntireCostmap.Request())
-        time.sleep(1.2)   # one global costmap update with the new map
+        time.sleep(0.8)   # the global costmap takes the new map
         # 4. the goal, as it came (odom), stamped "latest"
         goal = NavigateToPose.Goal()
         goal.pose = msg
