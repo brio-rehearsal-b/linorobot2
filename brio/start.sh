@@ -44,4 +44,7 @@ ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true params_file:="$
   use_composition:=True container_name:=nav2_container &
 sleep 3
 echo "[brio/start.sh] goal relay"
-exec python3 "$HERE/goal_relay.py"
+while true; do
+  python3 "$HERE/goal_relay.py"
+  echo "[brio/start.sh] goal relay ended, starting it again"; sleep 1
+done

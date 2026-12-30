@@ -17,6 +17,7 @@ from rclpy.action import ActionClient
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, HistoryPolicy
 
 from action_msgs.msg import GoalStatus
@@ -52,7 +53,7 @@ class GoalRelay(Node):
                            if SlamReset else None)
         self.map_count = 0
         self.generation = 0      # one per goal from Brio
-        self.handle = None
+        self.goal_handle = None
         self.lock = threading.Lock()
         self.get_logger().info('goal relay up, waiting for brio_goal')
 
@@ -89,17 +90,17 @@ class GoalRelay(Node):
         log = self.get_logger()
         t0 = time.monotonic()
         # 1. stop what the test before left running
-        if self.handle is not None:
+        if self.goal_handle is not None:
             try:
-                self.wait(self.handle.cancel_goal_async(), 2.0)
+                self.wait(self.goal_handle.cancel_goal_async(), 2.0)
             except Exception as e:  # noqa: BLE001
-                log.warn(f'cancel failed: {e}')
-            self.handle = None
+                log.warning(f'cancel failed: {e}')
+            self.goal_handle = None
         # 2. a fresh SLAM map: the robot has been moved and odom is back at zero
         maps_before = self.map_count
         done = self.call(self.slam_reset, SlamReset.Request()) if self.slam_reset else None
         if done is None:
-            log.warn('no slam_toolbox/reset service: restarting slam_toolbox')
+            log.warning('no slam_toolbox/reset service: restarting slam_toolbox')
             subprocess.run(['pkill', '-f', 'async_slam_toolbox_node'], check=False)
         else:
             log.info('slam_toolbox reset')
@@ -121,14 +122,14 @@ class GoalRelay(Node):
         while not self.stale(gen) and time.monotonic() - t0 < RETRY_FOR_S:
             attempt += 1
             if not self.nav.wait_for_server(timeout_sec=5.0):
-                log.warn('navigate_to_pose not up yet')
+                log.warning('navigate_to_pose not up yet')
                 continue
             handle = self.wait(self.nav.send_goal_async(goal), 5.0)
             if handle is None or not handle.accepted:
-                log.warn(f'goal {gen} try {attempt}: not accepted')
+                log.warning(f'goal {gen} try {attempt}: not accepted')
                 time.sleep(1.0)
                 continue
-            self.handle = handle
+            self.goal_handle = handle
             log.info(f'goal {gen} try {attempt}: accepted {time.monotonic() - t0:.1f} s after it arrived')
             result_future = handle.get_result_async()
             while not result_future.done() and not self.stale(gen):
@@ -139,7 +140,7 @@ class GoalRelay(Node):
             if status == GoalStatus.STATUS_SUCCEEDED:
                 log.info(f'goal {gen}: reached, {time.monotonic() - t0:.1f} s after it arrived')
                 return
-            log.warn(f'goal {gen} try {attempt}: Nav2 ended with status {status}; clearing costmaps, sending again')
+            log.warning(f'goal {gen} try {attempt}: Nav2 ended with status {status}; clearing costmaps, sending again')
             self.call(self.clear_global, ClearEntireCostmap.Request())
             self.call(self.clear_local, ClearEntireCostmap.Request())
             time.sleep(1.0)
@@ -148,7 +149,7 @@ class GoalRelay(Node):
 def main():
     rclpy.init()
     node = GoalRelay()
-    node.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
+    node.set_parameters([Parameter('use_sim_time', value=True)])
     executor = MultiThreadedExecutor(num_threads=4)
     executor.add_node(node)
     try:
