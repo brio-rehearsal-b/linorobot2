@@ -1,8 +1,9 @@
 # Brio (https://www.getbrio.dev): the linorobot2 2WD navigation stack (Nav2 + slam_toolbox)
 # tested in simulation. Brio stands in for Gazebo: it publishes /clock, /odom, /scan and
 # odom -> base_footprint, and takes /cmd_vel.
-# Every push to the default branch: the repository's own Gazebo world (turtlebot3_world, put on
-# Brio as a room: brio/room/) and, under [[runs]], Brio's ready-made warehouse brio/warehouse-03.
+# The repository's own Gazebo world (turtlebot3_world, put on Brio as a room: brio/room/).
+# Brio's ready-made warehouse brio/warehouse-03 is benchmark bm_8aef3440644b: the Free plan runs
+# one benchmark a push (two [[runs]] on "main" need 2 instances), so swap the id to run that one.
 benchmark = "bm_e6ba6f204be1"
 
 [[containers]]
@@ -27,6 +28,3 @@ cmd_vel = { type = "Twist", group = "base" }
 real_time = true
 warmup_s = 45
 
-[[runs]]
-on = "main"
-benchmark = "bm_8aef3440644b"
