@@ -1,0 +1,20 @@
+# Nav2 parameters for the runs on Brio, merged last (nav2_robot_params).
+# Brio's driving tests want the base within 30 cm of the goal, so the goal
+# tolerance has to be tighter than linorobot2's default 0.35 m.
+controller_server:
+  ros__parameters:
+    general_goal_checker:
+      xy_goal_tolerance: 0.12
+      yaw_goal_tolerance: 3.14
+
+planner_server:
+  ros__parameters:
+    GridBased:
+      tolerance: 0.15
+
+# Brio's clock jumps ahead between tests: don't let the lifecycle manager take
+# that for a dead node.
+lifecycle_manager_navigation:
+  ros__parameters:
+    bond_timeout: 0.0
+    attempt_respawn_reconnection: false

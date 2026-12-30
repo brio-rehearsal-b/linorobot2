@@ -1,0 +1,9 @@
+model = "linorobot2_2wd.xml"
+
+[groups.base]
+joints = ["base_x", "base_y", "base_yaw"]
+command = "velocity"
+start = [0.0, 0.0, 0.0]
+
+[bodies]
+base = "base_footprint"

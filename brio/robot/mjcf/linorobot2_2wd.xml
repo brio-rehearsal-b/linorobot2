@@ -1,0 +1,21 @@
+<mujoco model="linorobot2_2wd">
+  <!-- linorobot2 2WD for Brio: a box at the robot's size on a planar base (x, y, yaw).
+       Sizes from linorobot2_description/urdf/2wd_properties.urdf.xacro. The body's origin is
+       base_footprint (on the floor); base_link is 0.075 m above it, the laser 0.405 m. -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="base_footprint" pos="0 0 0">
+      <joint name="base_x" type="slide" axis="1 0 0"/>
+      <joint name="base_y" type="slide" axis="0 1 0"/>
+      <joint name="base_yaw" type="hinge" axis="0 0 1"/>
+      <inertial pos="0 0 0.08" mass="1.4" diaginertia="0.012 0.010 0.015"/>
+      <!-- collision: the footprint (0.24 x 0.28) from just above the floor to the laser -->
+      <geom name="body_collision" type="box" pos="0 0 0.20" size="0.12 0.14 0.18" rgba="0.84 0.63 0.0 0.35"/>
+      <!-- looks only -->
+      <geom name="plate" type="box" pos="0 0 0.075" size="0.12 0.1375 0.0015" rgba="0.84 0.63 0.0 1" contype="0" conaffinity="0"/>
+      <geom name="wheel_left" type="cylinder" pos="0 0.13 0.045" quat="0.7071 0.7071 0 0" size="0.045 0.005" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0"/>
+      <geom name="wheel_right" type="cylinder" pos="0 -0.13 0.045" quat="0.7071 0.7071 0 0" size="0.045 0.005" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0"/>
+      <geom name="laser" type="cylinder" pos="0.12 0 0.38" size="0.0375 0.025" rgba="0.0 0.64 0.22 1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>
