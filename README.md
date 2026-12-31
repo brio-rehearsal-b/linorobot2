@@ -170,3 +170,5 @@ Microcontroller, and Docker.
 - [Gazebo ROS2 Overview](https://gazebosim.org/docs/latest/ros2_overview)
 - [linorobot2_hardware](https://github.com/linorobot/linorobot2_hardware)
 - [linorobot2_viz](https://github.com/linorobot/linorobot2_viz)
+
+<!-- rehearsal: a customer trying a pull request -->
